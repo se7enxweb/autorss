@@ -23,6 +23,7 @@
         "se7enxweb/exponential-legacy-installer": "^2.2.6"
     },
     "extra": {
+        "exponential": { "status": "approved" },
         "exponential-extension-name": "autorss",
         "ezpublish-legacy-extension-name": "autorss"
     }
