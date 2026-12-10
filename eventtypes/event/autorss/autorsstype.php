@@ -146,7 +146,10 @@ class AutoRSSType extends eZWorkflowEventType
 	$nodeID = $node->attribute( 'node_id' );
 	$name = $node->object()->attribute( 'name' );
 
-	$nameURI = "user-submitted-" . implode( '-', explode( ' ', strtolower( $name ) ) );
+	// autorss.ini [AutoRSSSettings] FeedNamePrefix: the start of the feed's access URL (default "user-submitted-")
+	$rssIni = eZINI::instance( 'autorss.ini' );
+	$prefix = $rssIni->hasVariable( 'AutoRSSSettings', 'FeedNamePrefix' ) ? (string)$rssIni->variable( 'AutoRSSSettings', 'FeedNamePrefix' ) : 'user-submitted-';
+	$nameURI = $prefix . implode( '-', explode( ' ', strtolower( $name ) ) );
 
 	$rssExport = eZRSSExport::fetchByName( $nameURI );
 
